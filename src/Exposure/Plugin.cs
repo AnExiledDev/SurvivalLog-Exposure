@@ -17,7 +17,7 @@ namespace Exposure;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.exposure";
-    private const string Version = "0.4.4";
+    private const string Version = "0.4.5";
 
     /// <summary>Exiled's Toolkit: its shared helpers, toasts and live settings all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -43,13 +43,13 @@ public sealed class Plugin : BasePlugin
             new AcceptableValueList<string>(ExposurePresets.Names.ToArray()), WorldRule));
         var timeSlowdown = Config.Bind("Exposure", "TimeSlowdown", ExposurePresets.GameExposure.TimeSlowdown, Rule(
             $"On an expedition, exposure from time spent out rises this many times slower. 1 is the game's rate. {Range}\n" +
-            $"探索时，随时间上涨的暴露值会慢这么多倍。1 为游戏原速。{RangeZh}"));
+            $"探索时，随时间上涨的暴露值会慢这么多倍。1 为正常速度。{RangeZh}"));
         var isRunningExposed = Config.Bind("Exposure", "RunningAddsExposure", ExposurePresets.GameExposure.IsRunningExposed, Rule(
             "When false, running on an expedition adds no exposure. When true, running adds exposure like it normally does.\n" +
             "设为 false 时，探索时跑步不会增加暴露值。设为 true 时，跑步照常增加暴露值。"));
         var lootSlowdown = Config.Bind("Exposure", "LootSlowdown", ExposurePresets.GameExposure.LootSlowdown, Rule(
             $"Exposure added at once by searching, picking up, breaking in and events is divided by this, unless that kind has its own setting below. 1 is the game's amount. {Range}\n" +
-            $"翻找、拾取、撬开和事件一次性增加的暴露值会除以这个数，除非该类在下方有单独设置。1 为游戏原量。{RangeZh}"));
+            $"翻找、拾取、撬开和事件一次性增加的暴露值会除以这个数，除非该类在下方有单独设置。1 为正常的量。{RangeZh}"));
         var searchSlowdown = Config.Bind("Exposure", "SearchSlowdown", 0.0, Rule(
             $"Exposure added by searching and looking over furniture is divided by this. {OwnSlowdownNote}\n" +
             $"搜索、翻找和查看家具增加的暴露值会除以这个数。{OwnSlowdownNoteZh}"));
@@ -63,8 +63,8 @@ public sealed class Plugin : BasePlugin
             $"Exposure added by events and story rewards on an expedition is divided by this. {OwnSlowdownNote}\n" +
             $"探索时事件和剧情奖励增加的暴露值会除以这个数。{OwnSlowdownNoteZh}"));
         var isFasterAllowed = Config.Bind("Exposure", "AllowFasterThanGame", false, Rule(
-            "When true, a slowdown below 1 makes exposure rise faster than in the game, down to 0.25, which is four times as fast. When false, no setting makes exposure rise faster than in the game. The Hardcore preset always allows it.\n" +
-            "设为 true 时，低于 1 的数值会让暴露值比游戏上涨更快，最低 0.25，即四倍速。设为 false 时，任何设置都不会让暴露值比游戏上涨更快。「Hardcore」预设总是允许。"));
+            "When true, a slowdown below 1 makes exposure rise faster than normal, down to 0.25, which is four times as fast. When false, no setting makes exposure rise faster than normal. The Hardcore preset always allows it.\n" +
+            "设为 true 时，低于 1 的数值会让暴露值比正常上涨更快，最低 0.25，即四倍速。设为 false 时，任何设置都不会让暴露值比正常上涨更快。「Hardcore」预设总是允许。"));
         var dangerStart = Config.Bind("Danger", "StartMultiplier", 1.0, Rule(
             $"How many times faster exposure rises on day 1, on top of the Exposure settings. 1 changes nothing, 2 is twice as fast, 0.5 is half as fast. From 0.1 to 10. {CustomOnly}\n" +
             $"第 1 天暴露值上涨的倍数，在「Exposure」设置之上再计算。1 不变，2 为两倍速，0.5 为一半。范围 0.1 到 10。{CustomOnlyZh}"));
@@ -127,12 +127,12 @@ public sealed class Plugin : BasePlugin
         }
         catch (Exception ex)
         {
-            Log.LogWarning($"could not rename the saved {ConfigText.OldDefaultPresetName} preset to Default: {ex.Message}");
+            Log.LogWarning($"could not rename your saved preset to Default: {ex.Message}");
 
             return;
         }
 
-        Log.LogInfo($"the {ConfigText.OldDefaultPresetName} preset is now called Default, and your saved choice is kept");
+        Log.LogInfo("your saved preset is now called Default, and it stays picked");
     }
 
     private static string Describe(ResolvedExposure resolved)

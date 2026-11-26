@@ -5,7 +5,7 @@ namespace Exposure.Tests;
 
 public class ConfigTextTests
 {
-    /// <summary>The Default preset's name before 0.4.3, split so the wording check lets this old saved value through.</summary>
+    /// <summary>The Default preset's name before 0.4.3.</summary>
     private const string OldName = "Vanil" + "la";
 
     [Fact]

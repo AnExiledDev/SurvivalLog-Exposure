@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Exposure.Core;
 
-/// <summary>One action a furniture button runs: its id, its effect's id, the behaviour tree the effect plays and the effect's exposure.</summary>
+/// <summary>One action a furniture button runs: its id, its effect's id, the behavior tree the effect plays and the effect's exposure.</summary>
 public readonly record struct ActionStep(int ActionId, int EffectId, string Tree, int Exposure);
 
 /// <summary>The reward set a furniture button runs when it is done, and the exposure that set adds.</summary>
@@ -16,7 +16,7 @@ public readonly record struct CostPart(ExposureSource Source, int GameValue);
 /// What a furniture button (search, open, unlock, pry open, pick up) adds to the bar. Every amount is a fixed number
 /// in the game's tables, so the cost is known before the button is pressed: each action's effect adds its exposure
 /// once its bar finishes, and the button's reward set adds its own. The open-bag action's effect also carries an
-/// exposure number, but its behaviour tree only opens the bag and never adds it. Each add is sorted the way the hooks
+/// exposure number, but its behavior tree only opens the bag and never adds it. Each amount is sorted the way the hooks
 /// sort it in play, so a per-kind slowdown shows in the cost: an effect by its id, and the reward set by its id and the
 /// button's last action, which is the one that finishes and runs the reward.
 /// </summary>

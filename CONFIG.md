@@ -14,11 +14,11 @@ Settings live in `BepInEx\config\com.dev.survivallog.exposure.cfg`, created the 
 | `PickupSlowdown` | `0` | Exposure added by picking up and taking out supplies is divided by this. `0` uses `LootSlowdown`. |
 | `BreakInSlowdown` | `0` | Exposure added by prying and forcing doors and locks, unlocking, tearing down and swiping cards is divided by this. `0` uses `LootSlowdown`. |
 | `EventSlowdown` | `0` | Exposure added by events and story rewards on an expedition is divided by this. `0` uses `LootSlowdown`. No event in the current game adds exposure, so for now this changes nothing. |
-| `AllowFasterThanGame` | `false` | When `true`, a slowdown below 1 makes exposure rise faster than in the game, down to `0.25`, which is four times as fast. When `false`, no setting makes exposure rise faster than in the game. |
+| `AllowFasterThanGame` | `false` | When `true`, a slowdown below 1 makes exposure rise faster than normal, down to `0.25`, which is four times as fast. When `false`, no setting makes exposure rise faster than normal. |
 
 The slowdowns take whole or decimal numbers (such as `1.5`) from 1 to 100, or from 0.25 with `AllowFasterThanGame` on. A value past either end counts as that end.
 
-The game only adds whole points of exposure. When a slowdown leaves a fraction (5 divided by 2 is 2.5), the whole part is added now and the fraction is kept for the next add, so a search can show 2 and the next one 3.
+The game only adds whole points of exposure. When a slowdown leaves a fraction (5 divided by 2 is 2.5), the whole part is added now and the fraction is kept and added the next time, so a search can show 2 and the next one 3.
 
 The settings only change how fast exposure rises. Anything that lowers exposure still lowers it by the full amount.
 
@@ -29,7 +29,7 @@ The settings only change how fast exposure rises. Anything that lowers exposure 
 | `Default` | normal rate | adds exposure | normal amount |
 | `Relaxed` | half as fast | adds none | half |
 | `Tourist` | a fifth as fast | adds none | a fifth |
-| `Hardcore` | a third faster than the game | adds exposure at the game's rate | a third more than the game |
+| `Hardcore` | a third faster than normal | adds exposure at the normal rate | a third more than normal |
 
 The default `Custom` settings are the same as `Default`. Presets ignore the Danger settings.
 

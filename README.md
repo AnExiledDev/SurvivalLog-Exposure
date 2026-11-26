@@ -2,7 +2,7 @@
 
 Stay out longer on expeditions by slowing down the Exposure bar.
 
-A fresh install keeps the normal exposure, so the bar fills as fast as it always did until you pick the `Relaxed` or `Tourist` preset or set the slowdowns yourself. The numbers on the bar, the search costs, the warnings and the trip summary work from the start.
+A fresh install keeps the normal exposure, so the bar fills as fast as it always did until you set `Preset` to `Relaxed` or `Tourist`, or change `TimeSlowdown` and `LootSlowdown` yourself. The numbers on the bar, the search costs, the warnings and the trip summary work from the start.
 
 On an expedition the Exposure bar fills as time passes, faster while you run, and in jumps when you search, loot or hit an event. When it's full, zombies find you. Exposure lets you slow each of those down, so you can stay out longer and look around more before you have to leave. It also shows you what the bar is doing: real numbers, the cost of each search, warnings as it fills, and a summary of each trip.
 
@@ -12,7 +12,7 @@ On an expedition the Exposure bar fills as time passes, faster while you run, an
 - **No exposure from running**: turn `RunningAddsExposure` off and running costs the same as walking.
 - **Slower exposure from searching and looting**: the exposure added at once by searching, looting and events is divided by the number you set (`LootSlowdown`).
 - **Nothing lost to rounding**: the game only adds whole points. When a slowed amount leaves a fraction, the fraction is kept and added to the next one, so over time you get exactly the share you set.
-- **Only rises change**: anything that lowers exposure works the same as before.
+- **Lowering exposure still works**: anything that lowers exposure lowers it by the full amount.
 - **A setting for each kind**: every slowdown goes from the game's rate up to 100 times slower, and searching, picking up, breaking in and events can each have their own.
 - **Presets**: Default (the normal exposure), Relaxed (half the exposure, running adds none), Tourist (a fifth of the exposure, running adds none) and Hardcore (a third faster than normal).
 - **Danger**: make exposure rise faster as the days pass, or at locations you pick.
@@ -28,7 +28,7 @@ Text the mod shows in game (the time to full, warnings and the trip summary) is 
 
 ## Known issues and limits
 
-- With a slowdown above 1, a small add from searching can show as 0. The fraction isn't lost. It's added with the next search or loot.
+- With a slowdown above 1, a small amount from searching can show as 0. The fraction isn't lost. It's added with the next search or loot.
 - The time to full is an estimate from the last few seconds, in real time, so it changes with game speed and pauses. It can briefly disagree with the game's bar, which redraws every 2 seconds.
 - Costs only show on furniture buttons. Events and other jumps that don't come from a button show no cost.
 - Pausing at a warning needs Time Control with `TimeControlOnExpeditions` on, because the game can't pause or unpause during an expedition by itself.
@@ -37,7 +37,7 @@ Text the mod shows in game (the time to full, warnings and the trip summary) is 
 
 ## Requirements
 
-- Survival Log 1.1.20719. Made for this version, so a game update can break it until the mod is updated.
+- Survival Log 1.1.21671. Made for this version, so a game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.19.0 or newer. Exposure doesn't load without it. It shows the warning and trip summary notices as toasts, and it applies settings changed on the Mod Manager's Mods screen without a restart.
 - Optional: [Time Control](https://www.nexusmods.com/survivallog/mods/47), with `TimeControlOnExpeditions` on, to pause the game at a warning.
@@ -65,7 +65,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.exposure.cfg`, created the 
 
 ## Troubleshooting
 
-Check `BepInEx\LogOutput.log` for `Exposure 0.4.4 started` (with your version), then a line with your settings (for example `preset Custom: time /2, running off, loot /2, ...`), which shows up again each time you change one. Below it, each `hooked ...` line names a part of the mod that is working. At the start of each expedition a line gives the location id, the day and the danger, and at the end a `trip summary` line lists the exposure from each source. A line starting with `could not hook` names the part that is off and what that means in game.
+Check `BepInEx\LogOutput.log` for `Exposure 0.4.5 started` (with your version), then a line with your settings (for example `preset Custom: time /2, running off, loot /2, ...`), which shows up again each time you change one. Below it, each `hooked ...` line names a part of the mod that is working. At the start of each expedition a line gives the location id, the day and the danger, and at the end a `trip summary` line lists the exposure from each source. A line starting with `could not hook` names the part that is off and what that means in game.
 
 ## Feedback and bug reports
 
@@ -73,7 +73,7 @@ Found a bug, have an idea, or something feels off? Come say hi in the [unofficia
 
 To reach me directly, message `exiled.dev` on Discord. You can find me in the [unofficial modding Discord](https://discord.gg/pDrQtqbZgb) and the [official Survival Log Discord](https://discord.gg/MZGg4gQAUe). I'm also on X as [@AnExiledDev](https://x.com/AnExiledDev).
 
-A Survival Log wiki with detailed documentation for all of my mods is coming soon.
+Check out my [Survival Log wiki](https://sldb.core-directive.com/en/) for items, crafting, maps and more.
 
 ## Build
 

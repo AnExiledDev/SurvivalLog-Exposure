@@ -6,8 +6,7 @@ namespace Exposure.Core;
 public static class ConfigText
 {
     /// <summary>
-    /// The Default preset had another name before 0.4.3. It is split in two so the wording check, which refuses that word
-    /// in any new line, lets the one place that has to match the old saved value through.
+    /// The Default preset's name before 0.4.3. A saved file can still have it, so this is the one place that names it.
     /// </summary>
     public const string OldDefaultPresetName = "Vanil" + "la";
 

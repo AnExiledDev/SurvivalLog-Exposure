@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.5
+
+- Clearer wording in the settings and in the log.
+- Made for Survival Log 1.1.21671.
+
 ## 0.4.4
 
 - Clearer wording in the settings.

@@ -48,8 +48,8 @@ internal static class MeterPage
             "Under the exposure bar, show about how long until it is full at the current pace, in real time. Hidden while the bar is not rising.\n" +
             "在暴露值条下方显示按当前速度大约多久后涨满（现实时间）。暴露值不上涨时不显示。");
         var showCosts = config.Bind(Section, "ShowCosts", true,
-            "On an expedition, show how much exposure each search, open or pick up adds, such as +25, on its button in the furniture menu.\n" +
-            "探索时，在家具菜单的按钮上显示翻找、开启或拾取会增加多少暴露值，例如 +25。");
+            "On an expedition, show how much exposure each search, open, pry or pick up adds, such as +25, on its button in the furniture menu.\n" +
+            "探索时，在家具菜单的按钮上显示翻找、开启、撬开或拾取会增加多少暴露值，例如 +25。");
 
         LiveSettings.Watch(() =>
         {

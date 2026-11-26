@@ -7,7 +7,7 @@ namespace Exposure.Adapters;
 
 /// <summary>
 /// Every furniture button that adds exposure, by its function id, read from the game's tables: the actions it runs
-/// (Config_FurnitureFunc.ActionIds), each action's effect (Config_Action.EffectConfigID) with that effect's behaviour
+/// (Config_FurnitureFunc.ActionIds), each action's effect (Config_Action.EffectConfigID) with that effect's behavior
 /// tree and exposure, and the button's reward set (Config_RewardSet.ExposureValue). The furniture menu is sent each
 /// button's function id, so page.js can find a button's cost by it. The tables are read straight, since the game's
 /// Get_Config_* lookups log an error for an id they do not have.
