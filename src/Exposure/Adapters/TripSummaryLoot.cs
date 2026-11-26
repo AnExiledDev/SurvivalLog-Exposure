@@ -54,7 +54,8 @@ internal static class TripSummaryLoot
 
         if (items == null) return TripLoot.Nothing;
 
-        var config = GameSingleton.Existing<ConfigManager>();
+        // Get_Config_Item logs an error for an id it does not know, so the table is read directly.
+        var table = GameSingleton.Existing<ConfigManager>()?._Config_Item_Dict;
         var entries = new List<(int Count, int Price)>(items.Count);
 
         for (var i = 0; i < items.Count; i++)
@@ -63,7 +64,7 @@ internal static class TripSummaryLoot
 
             if (item == null) continue;
 
-            entries.Add((item._ItemCount_k__BackingField, config?.Get_Config_Item(item._ItemConfigId_k__BackingField)?.price ?? 0));
+            entries.Add((item._ItemCount_k__BackingField, table != null && table.TryGetValue(item._ItemConfigId_k__BackingField, out var row) && row != null ? row.price : 0));
         }
 
         return TripLoot.FromItems(entries);

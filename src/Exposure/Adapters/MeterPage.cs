@@ -25,6 +25,7 @@ internal static class MeterPage
     private const string Section = "Meter";
 
     private static readonly MeterRate Rate = new();
+    private static readonly PushGate<(MeterSettings, MeterReading, MeterCostTable?, int, bool)> Pushed = new();
 
     private static Action<string> _log = _ => { };
     private static MeterSettings _settings = new(true, true, true);
@@ -55,6 +56,7 @@ internal static class MeterPage
         {
             _settings = new MeterSettings(showNumbers.Value, showTimeToFull.Value, showCosts.Value);
             _nextPush = 0;
+            Pushed.Forget();
         }, showNumbers, showTimeToFull, showCosts);
 
         PageInbox.Listen(NoScriptMessage, _ => Install());
@@ -77,13 +79,14 @@ internal static class MeterPage
         }
     }
 
-    private static void OnTripEnded()
+    private static void OnTripEnded(bool isLeftByQuit)
     {
         try
         {
             Rate.Reset();
 
             (_manager, _costs) = (IntPtr.Zero, null);
+            Pushed.Forget();
 
             Send(MeterPageState.Empty);
         }
@@ -112,7 +115,10 @@ internal static class MeterPage
     {
         try
         {
-            if (_page?.Install() == true) _lastSent = "";
+            if (_page?.Install() != true) return;
+
+            _lastSent = "";
+            Pushed.Forget();
         }
         catch (Exception ex)
         {
@@ -126,17 +132,30 @@ internal static class MeterPage
 
         var settings = _settings;
         var reading = new MeterReading(manager._CurExposure_k__BackingField, manager.MaxExposure, Rate.PointsPerSecond);
-        var costs = settings.ShowCosts ? CostTable()?.Preview(ExposureFeed.PreviewOneOff) : null;
+        var table = settings.ShowCosts ? CostTable() : null;
+        var isChinese = GameLanguage.IsChinese();
 
-        Send(MeterPageState.Json(settings, reading, costs, GameLanguage.IsChinese()));
+        // The costs and the text are built only when something that goes into them changed.
+        if (!Pushed.IsNew((settings, reading, table, ExposureFeed.PreviewVersion, isChinese))) return;
+
+        var costs = table?.Preview(ExposureFeed.PreviewOneOff);
+
+        if (!Send(MeterPageState.Json(settings, reading, costs, isChinese))) Pushed.Forget();
     }
 
     /// <summary>Built once an expedition, after the game has loaded its tables; tried again on the next push until then.</summary>
     private static MeterCostTable? CostTable() => _costs ??= MeterCostTable.Read(GameSingleton.Existing<ConfigManager>());
 
-    private static void Send(string json)
+    /// <summary>False when the page did not take it, so the next push tries again.</summary>
+    private static bool Send(string json)
     {
-        if (json != _lastSent && _page?.Run(Handle + "&&" + Handle + ".set(" + json + ")") == true) _lastSent = json;
+        if (json == _lastSent) return true;
+
+        if (_page?.Run(Handle + "&&" + Handle + ".set(" + json + ")") != true) return false;
+
+        _lastSent = json;
+
+        return true;
     }
 
     private static void ReportOnce(Exception ex)

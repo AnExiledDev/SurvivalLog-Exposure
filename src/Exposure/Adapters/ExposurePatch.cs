@@ -74,6 +74,7 @@ internal static class ExposurePatch
     {
         _settings = settings;
         _danger = _place is { } place ? settings.Danger.Multiplier(place.Day, place.MapId) : 1;
+        ExposureFeed.RaisePreviewChanged();
     }
 
     /// <summary>A new explore manager means a new expedition, so an expedition still open is ended first.</summary>
@@ -84,11 +85,16 @@ internal static class ExposurePatch
         _tripManager = manager.Pointer;
         _place = null;
         _danger = 1;
+        _carried = 0;
         _frame = null;
         _oneOff = null;
+        ExposureFeed.RaisePreviewChanged();
     }
 
-    /// <summary>Tells the feed what the bar gained so far, then that the expedition ended; only the first end of a trip counts.</summary>
+    /// <summary>
+    /// Tells the feed what the bar gained so far, then that the expedition ended; only the first end of a trip counts.
+    /// No manager means the game left the expedition without its end (see TripPatch).
+    /// </summary>
     public static void EndTrip(ExploreManager? manager)
     {
         if (manager != null)
@@ -97,7 +103,7 @@ internal static class ExposurePatch
             FlushFrame(manager);
         }
 
-        if (Trip.TryEnd()) Notify(ExposureFeed.RaiseTripEnded);
+        if (Trip.TryEnd()) Notify(() => ExposureFeed.RaiseTripEnded(manager == null));
     }
 
     private static int Preview(ExposureSource source, int value) => _settings.OneOff(source, value, _carried, _danger).Value;
@@ -165,11 +171,18 @@ internal static class ExposurePatch
         }
     }
 
+    /// <summary>
+    /// The game drops the add while the manager or the GM lock holds the bar (AddExposure checks both first), so then
+    /// nothing is slowed and the carried fraction is kept for an add that counts.
+    /// </summary>
     private static void BeforeAdd(ExploreManager __instance, ref int value)
     {
+        if (__instance._IsLocked_k__BackingField || GameCore.HotUpdate.WebGm.LockExploreExposure) return;
+
         var source = SourcePatch.Current;
 
         (value, _carried) = _settings.OneOff(source, value, _carried, _danger);
+        ExposureFeed.RaisePreviewChanged();
 
         try
         {
@@ -193,6 +206,7 @@ internal static class ExposurePatch
 
         _place = place;
         _danger = _settings.Danger.Multiplier(place.Day, place.MapId);
+        ExposureFeed.RaisePreviewChanged();
         _log($"expedition at location {place.MapId} on day {place.Day?.ToString() ?? "unknown"}, danger x{_danger:0.##}");
         Notify(ExposureFeed.RaiseTripStarted);
     }

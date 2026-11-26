@@ -1,6 +1,7 @@
 using System;
 using BepInEx.Unity.IL2CPP;
 using ExiledToolkit.Game;
+using ExiledToolkit.Kit;
 using Exposure.Core;
 using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
@@ -37,7 +38,7 @@ internal static class TripSummary
     /// <summary>Whether the summary shows as a notice; it is logged either way.</summary>
     public static void UseSummary(bool isOn) => _isSummaryOn = isOn;
 
-    public static void Check(float now)
+    public static void Check(double now)
     {
         if (_wait == null) return;
 
@@ -66,12 +67,16 @@ internal static class TripSummary
     }
 
     /// <summary>A trip ends once; a second end without a new start is the same trip.</summary>
-    private static void OnTripEnded()
+    private static void OnTripEnded(bool isLeftByQuit)
     {
         if (!Tally.IsCollecting) return;
 
         Tally.End();
-        _wait = new SummaryWait(UnityEngine.Time.unscaledTime, null);
+
+        var step = TripTallyDelivery.Begin(Clock.Now, isLeftByQuit);
+
+        _wait = step.Wait;
+        Carry(step.Action);
     }
 
     private static void Carry(DeliveryAction action)
@@ -85,6 +90,9 @@ internal static class TripSummary
                 break;
             case DeliveryAction.GiveUp:
                 _log(TripTallyText.LogLine(Tally, _loot) + $" (not shown: home did not load within {TripTallyDelivery.GiveUpSeconds:0} seconds)");
+                break;
+            case DeliveryAction.LeftByQuit:
+                _log(TripTallyText.LogLine(Tally, _loot) + " (not shown: the expedition was quit)");
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(action), action, "a delivery action with no handling");

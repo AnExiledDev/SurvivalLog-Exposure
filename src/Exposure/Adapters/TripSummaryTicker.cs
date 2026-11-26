@@ -1,4 +1,5 @@
 using System;
+using ExiledToolkit.Kit;
 using UnityEngine;
 
 namespace Exposure.Adapters;
@@ -6,9 +7,9 @@ namespace Exposure.Adapters;
 /// <summary>Twice a second, on real time so a paused game still gets its summary, checks whether a waiting trip summary is due.</summary>
 public sealed class TripSummaryTicker : MonoBehaviour
 {
-    private const float CheckSeconds = 0.5f;
+    private const double CheckSeconds = 0.5;
 
-    private float _nextCheckAt;
+    private double _nextCheckAt;
 
     public TripSummaryTicker(IntPtr pointer) : base(pointer)
     {
@@ -16,7 +17,7 @@ public sealed class TripSummaryTicker : MonoBehaviour
 
     private void Update()
     {
-        var now = Time.unscaledTime;
+        var now = Clock.Now;
 
         if (now < _nextCheckAt) return;
 

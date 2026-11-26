@@ -203,6 +203,25 @@ public class TripTallyTests
     }
 
     [Fact]
+    public void A_trip_left_by_quitting_is_only_logged_and_never_waits_for_the_next_home()
+    {
+        var step = TripTallyDelivery.Begin(100, isLeftByQuit: true);
+
+        Assert.Equal(DeliveryAction.LeftByQuit, step.Action);
+        Assert.Null(step.Wait);
+        Assert.Equal(DeliveryAction.None, TripTallyDelivery.Next(step.Wait, 100 + TripTallyDelivery.SettleSeconds + 10, isHomeReady: true).Action);
+    }
+
+    [Fact]
+    public void A_trip_the_game_ended_waits_for_home_from_when_it_ended()
+    {
+        var step = TripTallyDelivery.Begin(100, isLeftByQuit: false);
+
+        Assert.Equal(DeliveryAction.None, step.Action);
+        Assert.Equal(new SummaryWait(100, null), step.Wait);
+    }
+
+    [Fact]
     public void Nothing_happens_with_no_summary_waiting()
     {
         var step = TripTallyDelivery.Next(null, 50, isHomeReady: true);

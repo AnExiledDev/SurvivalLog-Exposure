@@ -20,8 +20,14 @@ internal static class ExposureFeed
     /// <summary>An expedition started (the explore manager's first update after none was running).</summary>
     public static event Action? TripStarted;
 
-    /// <summary>An expedition ended, by walking out or by a full bar.</summary>
-    public static event Action? TripEnded;
+    /// <summary>
+    /// An expedition ended. True when the game left it without ending it (quitting to the menu or loading a save), so
+    /// no trip home follows; false when it ended by walking out or by a full bar.
+    /// </summary>
+    public static event Action<bool>? TripEnded;
+
+    /// <summary>Goes up each time a one-off add could come out different, so the meter knows when to work out its costs again.</summary>
+    public static int PreviewVersion { get; private set; }
 
     /// <summary>
     /// The points a one-off add of the game's <c>value</c> from <c>source</c> would add now, without using up any carried
@@ -35,5 +41,7 @@ internal static class ExposureFeed
 
     public static void RaiseTripStarted() => TripStarted?.Invoke();
 
-    public static void RaiseTripEnded() => TripEnded?.Invoke();
+    public static void RaiseTripEnded(bool isLeftByQuit) => TripEnded?.Invoke(isLeftByQuit);
+
+    public static void RaisePreviewChanged() => PreviewVersion++;
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.6
+
+- Quitting to the menu from an expedition no longer shows that trip's summary in the next game you load. The summary goes to the log only.
+- A search while the game has the bar locked no longer uses up the part of a point the mod carries to the next search, and each expedition starts with nothing carried over.
+- The meter only works out its numbers again when something changed.
+- The trip summary no longer makes the game log an error for an item it has no price for.
+- Made for Survival Log 1.1.21671.
+
 ## 0.4.5
 
 - Clearer wording in the settings and in the log.

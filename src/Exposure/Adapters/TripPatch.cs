@@ -10,7 +10,7 @@ namespace Exposure.Adapters;
 /// mode; it is unlocked only on an expedition. Every end of an expedition, a full bar or walking out, goes through
 /// OnExploreEnd, which runs once (it sets _hasEndProcessed) and before the game leaves the map. Quitting the game
 /// from an expedition skips it: BattleMain's teardown clears the world, and BattleLogicWorld.OnDestroy destroys the
-/// explore manager, so the end is told there too. The tracker in ExposurePatch tells only the first end of a trip.
+/// explore manager, so the end is told there too, as one left by quitting. The tracker in ExposurePatch tells only the first end of a trip.
 /// </summary>
 internal static class TripPatch
 {
