@@ -19,7 +19,10 @@
   var METER_CSS =
     'html.slexp-numbers .exp-info-overlay .exp-value:not(.slexp-value){display:none}' +
     '.slexp-full{position:absolute;top:100%;left:0;width:260px;margin-top:3px;text-align:center;font-size:12px;' +
-    'font-weight:bold;color:#fff;text-shadow:1px 1px 2px black;white-space:nowrap;pointer-events:none}';
+    'font-weight:bold;color:#fff;text-shadow:1px 1px 2px black;white-space:nowrap;pointer-events:none}' +
+    // For the 2.4 s a pet draws the horde away, the game puts the pet's name in the same spot under the bar
+    // (.exp-pet-rescue-tag: top 100%, 6px down, 13px text). The line is added after it, so it moves below the name.
+    '.exp-pet-rescue-tag~.slexp-full{margin-top:26px}';
 
   var COST_CSS =
     '.slexp-cost{margin-left:6px;flex-shrink:0;font-family:Consolas,monospace;font-size:12px;font-weight:bold;' +

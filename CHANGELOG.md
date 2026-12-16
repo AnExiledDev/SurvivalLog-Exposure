@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.7
+
+- Made for Survival Log 1.2.24311.
+- The time-to-full line under the expedition bar moves down while your pet's name shows there, so the two no longer overlap.
+
 ## 0.4.6
 
 - Quitting to the menu from an expedition no longer shows that trip's summary in the next game you load. The summary goes to the log only.
