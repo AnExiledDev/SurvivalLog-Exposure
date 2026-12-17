@@ -46,6 +46,23 @@ internal static class SourcePatch
             done: "hooked RewardSetManager.ExecuteRewardSet", consequence: consequence);
     }
 
+    /// <summary>Runs an add the hooks cannot see as <paramref name="source"/>, then puts back the source it found.</summary>
+    public static void AddAs(ExposureSource source, Action add)
+    {
+        var saved = Save();
+
+        _source = source;
+
+        try
+        {
+            add();
+        }
+        finally
+        {
+            Restore(saved);
+        }
+    }
+
     private static void BeforeEffect(EffectBtArgs args, out Saved __state)
     {
         __state = Save();

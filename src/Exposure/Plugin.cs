@@ -17,7 +17,7 @@ namespace Exposure;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.exposure";
-    private const string Version = "0.4.7";
+    private const string Version = "0.4.8";
 
     /// <summary>Exiled's Toolkit: its shared helpers, toasts and live settings all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -48,8 +48,8 @@ public sealed class Plugin : BasePlugin
             "When false, running on an expedition adds no exposure. When true, running adds exposure like it normally does.\n" +
             "设为 false 时，探索时跑步不会增加暴露值。设为 true 时，跑步照常增加暴露值。"));
         var lootSlowdown = Config.Bind("Exposure", "LootSlowdown", ExposurePresets.GameExposure.LootSlowdown, Rule(
-            $"Exposure added at once by searching, picking up, breaking in and events is divided by this, unless that kind has its own setting below. 1 is the game's amount. {Range}\n" +
-            $"翻找、拾取、撬开和事件一次性增加的暴露值会除以这个数，除非该类在下方有单独设置。1 为正常的量。{RangeZh}"));
+            $"Exposure added at once by searching, picking up, breaking in, events and throwing Molotovs or Stun Grenades is divided by this, unless that kind has its own setting below. 1 is the game's amount. {Range}\n" +
+            $"翻找、拾取、撬开、事件以及投掷燃烧瓶或震爆弹一次性增加的暴露值会除以这个数，除非该类在下方有单独设置。1 为正常的量。{RangeZh}"));
         var searchSlowdown = Config.Bind("Exposure", "SearchSlowdown", 0.0, Rule(
             $"Exposure added by searching and looking over furniture is divided by this. {OwnSlowdownNote}\n" +
             $"搜索、翻找和查看家具增加的暴露值会除以这个数。{OwnSlowdownNoteZh}"));
@@ -75,8 +75,8 @@ public sealed class Plugin : BasePlugin
             $"The day on which EndMultiplier is reached. 1 uses EndMultiplier from the first day. {CustomOnly}\n" +
             $"达到「EndMultiplier」的天数。设为 1 时从第一天起使用「EndMultiplier」。{CustomOnlyZh}"));
         var locations = Config.Bind("Danger", "Locations", "",
-            "Extra multipliers for single locations, written as id=multiplier and separated by commas, for example 1002=1.5, 1005=2. Ids: 1000 Hardware Store, 1002 Abandoned School, 1003 Tech Company, 1004 Deserted Supermarket, 1005 Abandoned Hospital. Applied on top of the day multiplier. From 0.1 to 10. " + CustomOnly + "\n" +
-            "单个地点的额外倍数，格式为 编号=倍数，用英文逗号分隔，例如 1002=1.5, 1005=2。编号：1000「社区检修小屋」，1002「废弃学校」，1003「科技公司」，1004「残破超市」，1005「废弃医院」。在天数倍数之上再计算。范围 0.1 到 10。" + CustomOnlyZh);
+            "Extra multipliers for single locations, written as id=multiplier and separated by commas, for example 1002=1.5, 1005=2. Ids: 1000 Hardware Store, 1002 Abandoned School, 1003 Tech Company, 1004 Deserted Supermarket, 1005 Abandoned Hospital, 1006 Suburban Equipment Base. Applied on top of the day multiplier. From 0.1 to 10. " + CustomOnly + "\n" +
+            "单个地点的额外倍数，格式为 编号=倍数，用英文逗号分隔，例如 1002=1.5, 1005=2。编号：1000「社区检修小屋」，1002「废弃学校」，1003「科技公司」，1004「残破超市」，1005「废弃医院」，1006「城郊装备基地」。在天数倍数之上再计算。范围 0.1 到 10。" + CustomOnlyZh);
 
         Log.LogInfo($"Exposure {Version} started");
         MeterPage.Start(Config, Write);

@@ -10,7 +10,7 @@ On an expedition the Exposure bar fills as time passes, faster while you run, an
 
 - **Slower exposure over time**: you set how many times slower exposure rises while you're out (`TimeSlowdown`).
 - **No exposure from running**: turn `RunningAddsExposure` off and running costs the same as walking.
-- **Slower exposure from searching and looting**: the exposure added at once by searching, looting and events is divided by the number you set (`LootSlowdown`).
+- **Slower exposure from searching and looting**: the exposure added at once by searching, looting, events and throwing Molotovs or Stun Grenades is divided by the number you set (`LootSlowdown`). The game asks before a throw that would fill the bar, and it counts the slowed amount.
 - **Nothing lost to rounding**: the game only adds whole points. When a slowed amount leaves a fraction, the fraction is kept and added to the next one, so over time you get exactly the share you set.
 - **Lowering exposure still works**: anything that lowers exposure lowers it by the full amount.
 - **A setting for each kind**: every slowdown goes from the game's rate up to 100 times slower, and searching, picking up, breaking in and events can each have their own.
@@ -37,7 +37,7 @@ Text the mod shows in game (the time to full, warnings and the trip summary) is 
 
 ## Requirements
 
-- Survival Log 1.2.24311. Made for this version, so a game update can break it until the mod is updated.
+- Survival Log 1.2.24330. Made for this version, so a game update can break it until the mod is updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.19.0 or newer. Exposure doesn't load without it. It shows the warning and trip summary notices as toasts, and it applies settings changed on the Mod Manager's Mods screen without a restart.
 - Optional: [Time Control](https://www.nexusmods.com/survivallog/mods/47), with `TimeControlOnExpeditions` on, to pause the game at a warning.

@@ -26,6 +26,10 @@ public class ExposureSourcesTests
     [InlineData(9106, ExposureSource.Door)]
     [InlineData(9211, ExposureSource.Door)]
     [InlineData(9277, ExposureSource.Door)]
+    [InlineData(72606, ExposureSource.Door)]
+    [InlineData(72625, ExposureSource.Door)]
+    [InlineData(72666, ExposureSource.Door)]
+    [InlineData(72677, ExposureSource.Door)]
     public void A_search_or_break_in_reward_set_counts_as_such_whatever_runs_it(int rewardSetId, ExposureSource expected)
     {
         Assert.Equal(expected, ExposureSources.ForRewardSet(rewardSetId, null));

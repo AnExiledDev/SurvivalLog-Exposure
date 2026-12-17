@@ -9,7 +9,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.exposure.cfg`, created the 
 | `Preset` | `Custom` | A ready-made set of settings: `Custom`, `Default`, `Relaxed`, `Tourist` or `Hardcore` (see below). Any preset other than `Custom` replaces every other setting in Exposure and Danger. |
 | `TimeSlowdown` | `1` | On an expedition, exposure from time spent out rises this many times slower. `1` is the game's rate, `2` is half as fast. |
 | `RunningAddsExposure` | `true` | When `false`, running on an expedition adds no exposure on top of time, so running costs the same as walking. When `true`, running adds exposure like it normally does. |
-| `LootSlowdown` | `1` | Exposure added at once by searching, picking up, breaking in and events is divided by this, unless that kind has its own setting below. `1` is the game's amount, `2` is half. |
+| `LootSlowdown` | `1` | Exposure added at once by searching, picking up, breaking in, events and throwing Molotovs or Stun Grenades is divided by this, unless that kind has its own setting below. `1` is the game's amount, `2` is half. |
 | `SearchSlowdown` | `0` | Exposure added by searching and looking over furniture is divided by this. `0` uses `LootSlowdown`. |
 | `PickupSlowdown` | `0` | Exposure added by picking up and taking out supplies is divided by this. `0` uses `LootSlowdown`. |
 | `BreakInSlowdown` | `0` | Exposure added by prying and forcing doors and locks, unlocking, tearing down and swiping cards is divided by this. `0` uses `LootSlowdown`. |
@@ -42,7 +42,7 @@ Danger makes exposure rise faster on top of the Exposure settings. It is used wi
 | `StartMultiplier` | `1` | How many times faster exposure rises on day 1. `1` changes nothing, `2` is twice as fast, `0.5` is half as fast. From 0.1 to 10. |
 | `EndMultiplier` | `1` | How many times faster exposure rises once day `RampDays` is reached. Before that day, the multiplier climbs evenly from `StartMultiplier` on day 1. From 0.1 to 10. |
 | `RampDays` | `30` | The day on which `EndMultiplier` is reached. `1` uses `EndMultiplier` from the first day. |
-| `Locations` | empty | Extra multipliers for single locations, written as `id=multiplier` and separated by commas, such as `1002=1.5, 1005=2`. Ids: 1000 Hardware Store, 1002 Abandoned School, 1003 Tech Company, 1004 Deserted Supermarket, 1005 Abandoned Hospital. Applied on top of the day multiplier. |
+| `Locations` | empty | Extra multipliers for single locations, written as `id=multiplier` and separated by commas, such as `1002=1.5, 1005=2`. Ids: 1000 Hardware Store, 1002 Abandoned School, 1003 Tech Company, 1004 Deserted Supermarket, 1005 Abandoned Hospital, 1006 Suburban Equipment Base. Applied on top of the day multiplier. |
 
 The log shows the location id and day at the start of each expedition (`expedition at location 1002 on day 4, danger x1.2`).
 

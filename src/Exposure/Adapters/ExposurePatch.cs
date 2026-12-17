@@ -64,6 +64,7 @@ internal static class ExposurePatch
             done: "hooked ExploreManager.AddExposure", consequence: "searching and looting keep the game's exposure");
 
         SourcePatch.Apply(hooks);
+        ThrowPatch.Apply(hooks);
         TripPatch.Apply(hooks);
 
         ExposureFeed.PreviewOneOff = Preview;

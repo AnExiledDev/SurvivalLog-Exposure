@@ -30,6 +30,7 @@ public static class ExposureSources
         9101 or 9102 => ExposureSource.Search,
         9103 or 9104 or 9106 => ExposureSource.Door,
         >= 9211 and <= 9277 and not 9216 => ExposureSource.Door,
+        >= 72606 and <= 72625 or >= 72666 and <= 72677 => ExposureSource.Door,
         _ => furnitureActionId is { } actionId ? ForAction(actionId) : ExposureSource.Event,
     };
 }

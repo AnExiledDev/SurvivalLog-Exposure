@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.8
+
+- Made for Survival Log 1.2.24330.
+- Throwing a Molotov or Stun Grenade on an expedition now uses LootSlowdown, so its exposure is slowed like a search.
+- The question before a throw that would fill the bar now uses the slowed amount, so it only shows when the throw really fills the bar.
+- Prying things open at the Suburban Equipment Base counts as breaking in, for BreakInSlowdown and the cost on the button.
+- The Locations setting lists the Suburban Equipment Base, id 1006.
+
 ## 0.4.7
 
 - Made for Survival Log 1.2.24311.
