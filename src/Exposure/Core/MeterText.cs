@@ -2,7 +2,7 @@ using System;
 
 namespace Exposure.Core;
 
-/// <summary>The words the meter shows, in English or in the game's Chinese.</summary>
+/// <summary>The words the meter shows.</summary>
 public static class MeterText
 {
     /// <summary>Under this many seconds left, the time is given in seconds.</summary>
@@ -28,7 +28,7 @@ public static class MeterText
         {
             var fives = Math.Max(5, (int)Math.Ceiling(seconds / 5) * 5);
 
-            return isChinese ? $"约{fives}秒后涨满" : $"full in about {fives} s";
+            return Texts.Meter.FullInSeconds.Say(isChinese, fives);
         }
 
         var minutes = seconds / 60;
@@ -37,11 +37,11 @@ public static class MeterText
         {
             var whole = Math.Max(1, (int)Math.Round(minutes));
 
-            return isChinese ? $"约{whole}分钟后涨满" : $"full in about {whole} min";
+            return Texts.Meter.FullInMinutes.Say(isChinese, whole);
         }
 
         var hours = Math.Max(2, (int)Math.Round(minutes / 60));
 
-        return isChinese ? $"约{hours}小时后涨满" : $"full in about {hours} h";
+        return Texts.Meter.FullInHours.Say(isChinese, hours);
     }
 }

@@ -17,11 +17,11 @@ namespace Exposure;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.exposure";
-    private const string Version = "0.4.8";
+    private const string Version = "0.4.9";
 
     /// <summary>Exiled's Toolkit: its shared helpers, toasts and live settings all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
-    private const string ToolkitVersion = ">=0.19.0";
+    private const string ToolkitVersion = ">=0.33.0";
 
     // A setting with this tag can be set per world (Customizable Difficulty picks it for a new world). Every tagged
     // setting must be watched below, or the Toolkit leaves it out.

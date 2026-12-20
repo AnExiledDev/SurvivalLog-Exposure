@@ -8,9 +8,16 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
-  <!-- The pure core is compiled straight in, so the tests need none of the game or BepInEx assemblies. -->
+  <PropertyGroup>
+    <!-- Exiled's Toolkit's source folder, the one its built DLL sits two folders under (bin\Release). -->
+    <ToolkitSrc>$([System.IO.Path]::GetDirectoryName($([System.IO.Path]::GetDirectoryName($([System.IO.Path]::GetDirectoryName('$(ToolkitDll)'))))))</ToolkitSrc>
+  </PropertyGroup>
+
+  <!-- The pure core is compiled straight in, with the Toolkit's text helpers, so the tests need none of the game or BepInEx assemblies. -->
   <ItemGroup>
     <Compile Include="..\..\src\Exposure\Core\*.cs" Link="Core\%(Filename)%(Extension)" />
+    <Compile Include="$(ToolkitSrc)\Core\Phrase.cs" Link="Toolkit\Phrase.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\TextsCheck.cs" Link="Toolkit\TextsCheck.cs" />
   </ItemGroup>
 
   <ItemGroup>

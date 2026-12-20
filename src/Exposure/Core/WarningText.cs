@@ -2,26 +2,19 @@ using System;
 
 namespace Exposure.Core;
 
-/// <summary>What a warning says to the player, in English or Simplified Chinese, and what it writes to the log.</summary>
+/// <summary>What a warning says to the player and what it writes to the log.</summary>
 public static class WarningText
 {
     public const string Source = "Exposure";
 
-    public static string Title(int percent, bool isChinese) =>
-        isChinese ? $"暴露值已达 {percent}%" : $"Exposure at {percent}%";
+    public static string Title(int percent, bool isChinese) => Texts.Warning.Title.Say(isChinese, percent);
 
     /// <summary>Only a pause, or a pause that could not be made, has more to say than the title.</summary>
     public static string? Body(PauseOutcome outcome, bool isChinese) => outcome switch
     {
-        PauseOutcome.Pauses => isChinese
-            ? "游戏已暂停。点击速度按钮或按暂停键继续。"
-            : "Game paused. Press a speed button or the pause key to carry on.",
-        PauseOutcome.NeedsTimeControl => isChinese
-            ? "未暂停：探索时暂停需要安装 Time Control。"
-            : "Not paused: pausing on expeditions needs Time Control.",
-        PauseOutcome.NeedsTimeControlOnExpeditions => isChinese
-            ? "未暂停：请在 Time Control 中开启 TimeControlOnExpeditions。"
-            : "Not paused: turn on TimeControlOnExpeditions in Time Control.",
+        PauseOutcome.Pauses => Texts.Warning.Paused.Pick(isChinese),
+        PauseOutcome.NeedsTimeControl => Texts.Warning.NeedsTimeControl.Pick(isChinese),
+        PauseOutcome.NeedsTimeControlOnExpeditions => Texts.Warning.NeedsTimeControlOnExpeditions.Pick(isChinese),
         PauseOutcome.NotDue or PauseOutcome.AlreadyPaused or PauseOutcome.TripEnding => null,
         _ => throw new ArgumentOutOfRangeException(nameof(outcome), outcome, "a pause outcome with no text"),
     };
