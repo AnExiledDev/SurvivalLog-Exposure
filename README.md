@@ -24,7 +24,7 @@ On an expedition the Exposure bar fills as time passes, faster while you run, an
 
 Exposure only changes how fast the bar fills and what it shows. It adds nothing to your save and doesn't edit game files, so you can remove it at any time.
 
-Text the mod shows in game (the time to full, warnings and the trip summary) is in English, or in Simplified Chinese when the game is set to Chinese.
+Text the mod shows in game (the time to full, warnings and the trip summary) follows the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.44.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 
 ## Known issues and limits
 

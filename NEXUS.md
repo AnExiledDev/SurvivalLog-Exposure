@@ -26,7 +26,7 @@ A fresh install keeps the normal exposure. Set [font=Courier New]Preset[/font] t
 [/list]
 Exposure only changes how fast the bar fills and what it shows. It adds nothing to your save and doesn't edit game files, so you can remove it at any time.
 
-Text the mod shows in game is in English, or in Simplified Chinese when the game is set to Chinese.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.44.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 [list]
@@ -107,7 +107,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Exposure]
 [/list]
 Exposure 只改变暴露值上涨的快慢和显示方式，不会往存档里添加任何内容，也不会修改游戏文件，随时可以移除。
 
-模组在游戏中显示的文字为英文，游戏设为中文时显示简体中文。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.44.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 [list]

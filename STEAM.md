@@ -5,7 +5,7 @@ Required items: Exiled's Toolkit (3857695440) and Mod Manager (3857707463).
 Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/1-save-safe.png?v=2[/img]
-[img]https://sldb.core-directive.com/media/steam/languages.png?v=1[/img]
+[img]https://sldb.core-directive.com/media/steam/languages-6.png?v=1[/img]
 
 [h2]Before you subscribe[/h2]
 [list]
@@ -28,6 +28,7 @@ A fresh install keeps the normal exposure. Set Preset to Relaxed or Tourist, or 
 [*][b]Costs on the buttons:[/b] Search, open, pry and pick up show how much exposure they add, such as +25.[/*]
 [*][b]Warnings:[/b] A notice and the alarm sound at 50, 75 and 90% of the bar.[/*]
 [*][b]Trip summary:[/b] Once you're home, see what added exposure, plus what you brought back and what it's worth.[/*]
+[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 Exposure adds nothing to your save and doesn't edit game files.
@@ -64,6 +65,7 @@ For bugs, send BepInEx\LogOutput.log.
 [*][b]行动前显示消耗：[/b]翻找、开启、撬开和拾取的按钮上会显示增加多少暴露值，例如 +25。[/*]
 [*][b]提醒：[/b]暴露值达到 50%、75% 和 90% 时显示通知并播放警报声。[/*]
 [*][b]探索总结：[/b]回到家后，查看这次探索中暴露值的来源，以及带回家的物品和价值。[/*]
+[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。游戏没有法语翻译包，想用法语请在 Exiled's Toolkit 的「Language」设置中选择。[/*]
 [/list]
 
 Exposure 不会往存档里添加任何内容，也不会修改游戏文件。
