@@ -31,6 +31,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="page.js" LogicalName="Exposure.page.js" />
+    <EmbeddedResource Include="translations\*.json" LogicalName="Exposure.translations.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- What the Mod Manager's Mods screen shows about this mod. -->

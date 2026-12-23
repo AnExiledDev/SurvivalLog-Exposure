@@ -1,0 +1,242 @@
+{
+  "format": 1,
+  "language": "fr-FR",
+  "name": "Français",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "Exposure.Texts.Warning.Title": {
+      "en": "Exposure at {0}%",
+      "zh": "暴露值已达 {0}%",
+      "text": "Exposition à {0} %"
+    },
+    "Exposure.Texts.Warning.Paused": {
+      "en": "Game paused. Press a speed button or the pause key to carry on.",
+      "zh": "游戏已暂停。点击速度按钮或按暂停键继续。",
+      "text": "Jeu en pause. Appuyez sur un bouton de vitesse ou la touche pause pour continuer."
+    },
+    "Exposure.Texts.Warning.NeedsTimeControl": {
+      "en": "Not paused: pausing on expeditions needs Time Control.",
+      "zh": "未暂停：探索时暂停需要安装 Time Control。",
+      "text": "Pas de pause : mettre en pause en exploration demande Time Control."
+    },
+    "Exposure.Texts.Warning.NeedsTimeControlOnExpeditions": {
+      "en": "Not paused: turn on TimeControlOnExpeditions in Time Control.",
+      "zh": "未暂停：请在 Time Control 中开启 TimeControlOnExpeditions。",
+      "text": "Pas de pause : activez TimeControlOnExpeditions dans Time Control."
+    },
+    "Exposure.Texts.Trip.Title": {
+      "en": "Trip summary",
+      "zh": "探索总结",
+      "text": "Bilan de la sortie"
+    },
+    "Exposure.Texts.Trip.NoExposure": {
+      "en": "No exposure added on this trip.",
+      "zh": "这次探索没有增加暴露值。",
+      "text": "Aucune exposition ajoutée pendant cette sortie."
+    },
+    "Exposure.Texts.Trip.NothingNew": {
+      "en": "Brought home: nothing new",
+      "zh": "带回家：没有新物品",
+      "text": "Rapporté : rien de nouveau"
+    },
+    "Exposure.Texts.Trip.BroughtHome": {
+      "en": "Brought home: {0} ({1})",
+      "zh": "带回家：{0}（{1}）",
+      "text": "Rapporté : {0} ({1})"
+    },
+    "Exposure.Texts.Trip.BroughtHomeWorth": {
+      "en": "Brought home: {0} ({1}), worth {2}$",
+      "zh": "带回家：{0}（{1}），价值 {2}$",
+      "text": "Rapporté : {0} ({1}), valeur {2}$"
+    },
+    "Exposure.Texts.Trip.Items.One": {
+      "en": "{0} item",
+      "zh": "{0} 件物品",
+      "text": "{0} objet"
+    },
+    "Exposure.Texts.Trip.Items.Many": {
+      "en": "{0} items",
+      "zh": "{0} 件物品",
+      "text": "{0} objets",
+      "counts": {
+        "one": "{0} objet",
+        "other": "{0} objets"
+      }
+    },
+    "Exposure.Texts.Trip.Kinds.One": {
+      "en": "{0} kind",
+      "zh": "{0} 种",
+      "text": "{0} type"
+    },
+    "Exposure.Texts.Trip.Kinds.Many": {
+      "en": "{0} kinds",
+      "zh": "{0} 种",
+      "text": "{0} types",
+      "counts": {
+        "one": "{0} type",
+        "other": "{0} types"
+      }
+    },
+    "Exposure.Texts.Trip.Share": {
+      "en": "{0}: {1}",
+      "zh": "{0}：{1}",
+      "text": "{0} : {1}"
+    },
+    "Exposure.Texts.Trip.Time": {
+      "en": "Time",
+      "zh": "时间",
+      "text": "Temps"
+    },
+    "Exposure.Texts.Trip.Running": {
+      "en": "Running",
+      "zh": "跑步",
+      "text": "Course"
+    },
+    "Exposure.Texts.Trip.SearchLootDoors": {
+      "en": "Searching, looting and doors",
+      "zh": "翻找、拾取和开门",
+      "text": "Fouille, ramassage et portes"
+    },
+    "Exposure.Texts.Trip.Events": {
+      "en": "Events",
+      "zh": "事件",
+      "text": "Événements"
+    },
+    "Exposure.Texts.Trip.Other": {
+      "en": "Other",
+      "zh": "其他",
+      "text": "Autre"
+    },
+    "Exposure.Texts.Meter.FullInSeconds": {
+      "en": "full in about {0} s",
+      "zh": "约{0}秒后涨满",
+      "text": "plein dans environ {0} s"
+    },
+    "Exposure.Texts.Meter.FullInMinutes": {
+      "en": "full in about {0} min",
+      "zh": "约{0}分钟后涨满",
+      "text": "plein dans environ {0} min"
+    },
+    "Exposure.Texts.Meter.FullInHours": {
+      "en": "full in about {0} h",
+      "zh": "约{0}小时后涨满",
+      "text": "plein dans environ {0} h"
+    },
+    "Exposure.about.Name": {
+      "en": "Exposure",
+      "zh": "暴露值调整",
+      "text": "Exposition"
+    },
+    "Exposure.about.Description": {
+      "en": "Set how fast exposure rises on expeditions. The bar shows real numbers, search buttons show their cost, and you get warnings and a trip summary. It has presets from Default to Hardcore, a setting for each kind of exposure, and danger that grows by day or location.",
+      "zh": "设置探索时暴露值上涨的快慢。暴露值条显示具体数字，翻找按钮显示消耗，还有提醒和探索总结。提供从 Default 到 Hardcore 的预设、每类暴露值的单独设置，以及随天数或地点增加的危险度。",
+      "text": "Réglez la vitesse à laquelle l'exposition monte en exploration. La barre montre les vrais chiffres, les boutons de fouille montrent leur coût, et vous avez des alertes et un bilan de sortie. Il y a des préréglages de Default à Hardcore, un réglage pour chaque type d'exposition, et un danger qui grandit selon le jour ou le lieu."
+    },
+    "Exposure.config.Exposure.Preset": {
+      "en": "Sets all the exposure settings at once. Custom uses the settings below as you set them. Default keeps the normal exposure. Relaxed halves the exposure from time and from searching and looting, and running adds none. Tourist cuts exposure to a fifth, and running adds none. Hardcore makes exposure from time and from searching and looting rise a third faster, and running adds exposure as normal. Any preset other than Custom replaces every other setting here and in Danger.",
+      "zh": "一次设好所有暴露值设置。「Custom」使用下方你自己的设置。「Default」保持正常的暴露值。「Relaxed」让随时间和翻找拾取增加的暴露值减半，跑步不增加暴露值。「Tourist」让暴露值只有正常的五分之一，跑步不增加暴露值。「Hardcore」让随时间和翻找拾取增加的暴露值快三分之一，跑步照常增加暴露值。选择「Custom」以外的预设时，会替换此处和「Danger」中的所有其他设置。",
+      "text": "Règle tous les réglages d'exposition à la fois. Custom utilise les réglages ci-dessous tels que vous les avez mis. Default garde l'exposition normale. Relaxed divise par deux l'exposition due au temps, à la fouille et au ramassage, et courir n'en ajoute pas. Tourist réduit l'exposition à un cinquième, et courir n'en ajoute pas. Hardcore fait monter l'exposition due au temps, à la fouille et au ramassage un tiers plus vite, et courir en ajoute normalement. Tout préréglage autre que Custom remplace tous les autres réglages ici et dans Danger."
+    },
+    "Exposure.config.Exposure.TimeSlowdown": {
+      "en": "On an expedition, exposure from time spent out rises this many times slower. 1 is the game's rate. From 1 to 100, or from 0.25 when AllowFasterThanGame is on.",
+      "zh": "探索时，随时间上涨的暴露值会慢这么多倍。1 为正常速度。范围 1 到 100，开启「AllowFasterThanGame」时最低为 0.25。",
+      "text": "En exploration, l'exposition due au temps passé dehors monte autant de fois plus lentement. 1 est la vitesse du jeu. De 1 à 100, ou dès 0.25 quand AllowFasterThanGame est activé."
+    },
+    "Exposure.config.Exposure.RunningAddsExposure": {
+      "en": "When false, running on an expedition adds no exposure. When true, running adds exposure like it normally does.",
+      "zh": "设为 false 时，探索时跑步不会增加暴露值。设为 true 时，跑步照常增加暴露值。",
+      "text": "Sur false, courir en exploration n'ajoute pas d'exposition. Sur true, courir en ajoute comme d'habitude."
+    },
+    "Exposure.config.Exposure.LootSlowdown": {
+      "en": "Exposure added at once by searching, picking up, breaking in, events and throwing Molotovs or Stun Grenades is divided by this, unless that kind has its own setting below. 1 is the game's amount. From 1 to 100, or from 0.25 when AllowFasterThanGame is on.",
+      "zh": "翻找、拾取、撬开、事件以及投掷燃烧瓶或震爆弹一次性增加的暴露值会除以这个数，除非该类在下方有单独设置。1 为正常的量。范围 1 到 100，开启「AllowFasterThanGame」时最低为 0.25。",
+      "text": "L'exposition ajoutée d'un coup par la fouille, le ramassage, l'effraction, les événements et le lancer de cocktails Molotov ou de grenades incapacitantes est divisée par ce nombre, sauf si ce type a son propre réglage ci-dessous. 1 est la quantité du jeu. De 1 à 100, ou dès 0.25 quand AllowFasterThanGame est activé."
+    },
+    "Exposure.config.Exposure.SearchSlowdown": {
+      "en": "Exposure added by searching and looking over furniture is divided by this. 0 uses LootSlowdown. From 1 to 100, or from 0.25 when AllowFasterThanGame is on.",
+      "zh": "搜索、翻找和查看家具增加的暴露值会除以这个数。设为 0 时使用「LootSlowdown」。范围 1 到 100，开启「AllowFasterThanGame」时最低为 0.25。",
+      "text": "L'exposition ajoutée en fouillant et en examinant les meubles est divisée par ce nombre. 0 utilise LootSlowdown. De 1 à 100, ou dès 0.25 quand AllowFasterThanGame est activé."
+    },
+    "Exposure.config.Exposure.PickupSlowdown": {
+      "en": "Exposure added by picking up and taking out supplies is divided by this. 0 uses LootSlowdown. From 1 to 100, or from 0.25 when AllowFasterThanGame is on.",
+      "zh": "拾取和取出物资增加的暴露值会除以这个数。设为 0 时使用「LootSlowdown」。范围 1 到 100，开启「AllowFasterThanGame」时最低为 0.25。",
+      "text": "L'exposition ajoutée en ramassant et en sortant des provisions est divisée par ce nombre. 0 utilise LootSlowdown. De 1 à 100, ou dès 0.25 quand AllowFasterThanGame est activé."
+    },
+    "Exposure.config.Exposure.BreakInSlowdown": {
+      "en": "Exposure added by prying and forcing doors and locks open, unlocking, tearing down and swiping cards is divided by this. 0 uses LootSlowdown. From 1 to 100, or from 0.25 when AllowFasterThanGame is on.",
+      "zh": "撬开、强行开启、解锁、拆除和刷卡增加的暴露值会除以这个数。设为 0 时使用「LootSlowdown」。范围 1 到 100，开启「AllowFasterThanGame」时最低为 0.25。",
+      "text": "L'exposition ajoutée en forçant portes et serrures, en déverrouillant, en démolissant et en passant des cartes est divisée par ce nombre. 0 utilise LootSlowdown. De 1 à 100, ou dès 0.25 quand AllowFasterThanGame est activé."
+    },
+    "Exposure.config.Exposure.EventSlowdown": {
+      "en": "Exposure added by events and story rewards on an expedition is divided by this. 0 uses LootSlowdown. From 1 to 100, or from 0.25 when AllowFasterThanGame is on.",
+      "zh": "探索时事件和剧情奖励增加的暴露值会除以这个数。设为 0 时使用「LootSlowdown」。范围 1 到 100，开启「AllowFasterThanGame」时最低为 0.25。",
+      "text": "L'exposition ajoutée par les événements et les récompenses d'histoire en exploration est divisée par ce nombre. 0 utilise LootSlowdown. De 1 à 100, ou dès 0.25 quand AllowFasterThanGame est activé."
+    },
+    "Exposure.config.Exposure.AllowFasterThanGame": {
+      "en": "When true, a slowdown below 1 makes exposure rise faster than normal, down to 0.25, which is four times as fast. When false, no setting makes exposure rise faster than normal. The Hardcore preset always allows it.",
+      "zh": "设为 true 时，低于 1 的数值会让暴露值比正常上涨更快，最低 0.25，即四倍速。设为 false 时，任何设置都不会让暴露值比正常上涨更快。「Hardcore」预设总是允许。",
+      "text": "Sur true, un ralentissement sous 1 fait monter l'exposition plus vite que la normale, jusqu'à 0.25, soit quatre fois plus vite. Sur false, aucun réglage ne fait monter l'exposition plus vite que la normale. Le préréglage Hardcore l'autorise toujours."
+    },
+    "Exposure.config.Danger.StartMultiplier": {
+      "en": "How many times faster exposure rises on day 1, on top of the Exposure settings. 1 changes nothing, 2 is twice as fast, 0.5 is half as fast. From 0.1 to 10. Used with the Custom preset only.",
+      "zh": "第 1 天暴露值上涨的倍数，在「Exposure」设置之上再计算。1 不变，2 为两倍速，0.5 为一半。范围 0.1 到 10。仅在「Custom」预设下生效。",
+      "text": "Combien de fois plus vite l'exposition monte au jour 1, en plus des réglages Exposure. 1 ne change rien, 2 est deux fois plus rapide, 0.5 deux fois plus lent. De 0.1 à 10. Utilisé seulement avec le préréglage Custom."
+    },
+    "Exposure.config.Danger.EndMultiplier": {
+      "en": "How many times faster exposure rises once day RampDays is reached. Before that day, the multiplier climbs evenly from StartMultiplier on day 1. From 0.1 to 10. Used with the Custom preset only.",
+      "zh": "从第「RampDays」天起暴露值上涨的倍数。在那之前，倍数从第 1 天的「StartMultiplier」均匀变化到这个数。范围 0.1 到 10。仅在「Custom」预设下生效。",
+      "text": "Combien de fois plus vite l'exposition monte une fois le jour RampDays atteint. Avant ce jour, le multiplicateur évolue régulièrement depuis StartMultiplier au jour 1. De 0.1 à 10. Utilisé seulement avec le préréglage Custom."
+    },
+    "Exposure.config.Danger.RampDays": {
+      "en": "The day on which EndMultiplier is reached. 1 uses EndMultiplier from the first day. Used with the Custom preset only.",
+      "zh": "达到「EndMultiplier」的天数。设为 1 时从第一天起使用「EndMultiplier」。仅在「Custom」预设下生效。",
+      "text": "Le jour où EndMultiplier est atteint. 1 utilise EndMultiplier dès le premier jour. Utilisé seulement avec le préréglage Custom."
+    },
+    "Exposure.config.Danger.Locations": {
+      "en": "Extra multipliers for single locations, written as id=multiplier and separated by commas, for example 1002=1.5, 1005=2. Ids: 1000 Hardware Store, 1002 Abandoned School, 1003 Tech Company, 1004 Deserted Supermarket, 1005 Abandoned Hospital, 1006 Suburban Equipment Base. Applied on top of the day multiplier. From 0.1 to 10. Used with the Custom preset only.",
+      "zh": "单个地点的额外倍数，格式为 编号=倍数，用英文逗号分隔，例如 1002=1.5, 1005=2。编号：1000「社区检修小屋」，1002「废弃学校」，1003「科技公司」，1004「残破超市」，1005「废弃医院」，1006「城郊装备基地」。在天数倍数之上再计算。范围 0.1 到 10。仅在「Custom」预设下生效。",
+      "text": "Multiplicateurs en plus pour des lieux précis, écrits id=multiplicateur et séparés par des virgules, par exemple 1002=1.5, 1005=2. Id : 1000 Quincaillerie, 1002 École abandonnée, 1003 Entreprise tech, 1004 Supermarché désert, 1005 Hôpital abandonné, 1006 Base d'équipement de banlieue. Appliqués en plus du multiplicateur du jour. De 0.1 à 10. Utilisé seulement avec le préréglage Custom."
+    },
+    "Exposure.config.Warnings.Thresholds": {
+      "en": "On an expedition, warn when exposure first reaches each of these percents of the bar. Whole numbers from 1 to 100, separated by commas. Each one warns once per trip. Leave empty for no warnings.",
+      "zh": "探索时，暴露值首次达到暴露值上限的这些百分比时发出提醒。填写 1 到 100 的整数，用逗号分隔。每个百分比在每次探索中只提醒一次。留空则不提醒。",
+      "text": "En exploration, avertit quand l'exposition atteint pour la première fois chacun de ces pourcentages de la barre. Des nombres entiers de 1 à 100, séparés par des virgules. Chacun avertit une fois par sortie. Laissez vide pour n'avoir aucun avertissement."
+    },
+    "Exposure.config.Warnings.Toast": {
+      "en": "Show a notice when exposure reaches a warning percent. Every warning is also written to the log.",
+      "zh": "暴露值达到提醒百分比时显示通知。每次提醒也都会写入日志。",
+      "text": "Affiche une notification quand l'exposition atteint un pourcentage d'avertissement. Chaque avertissement est aussi écrit dans le journal."
+    },
+    "Exposure.config.Warnings.Sound": {
+      "en": "Play the game's exposure alarm, the zombie roar, when exposure reaches a warning percent.",
+      "zh": "暴露值达到提醒百分比时，播放游戏的暴露警报声（丧尸的吼叫）。",
+      "text": "Joue l'alarme d'exposition du jeu, le rugissement de zombie, quand l'exposition atteint un pourcentage d'avertissement."
+    },
+    "Exposure.config.Warnings.PauseAt": {
+      "en": "Pause the game when exposure first reaches this percent of the bar on an expedition. 0 is off. The game can't pause or unpause during an expedition by itself, so this needs Time Control with TimeControlOnExpeditions on. Without it the game doesn't pause, and the warning tells you why. From 0 to 100.",
+      "zh": "探索中暴露值首次达到暴露值上限的这个百分比时暂停游戏。0 为关闭。游戏本身在探索中无法暂停和继续，所以需要安装 Time Control 并开启 TimeControlOnExpeditions。否则不会暂停，提醒中会说明原因。范围 0 到 100。",
+      "text": "Met le jeu en pause quand l'exposition atteint pour la première fois ce pourcentage de la barre en exploration. 0 désactive. Le jeu ne peut pas mettre en pause ni reprendre en exploration à lui seul, il faut donc Time Control avec TimeControlOnExpeditions activé. Sans lui, le jeu ne se met pas en pause et l'avertissement dit pourquoi. De 0 à 100."
+    },
+    "Exposure.config.Trip.ShowSummary": {
+      "en": "Once you are home from an expedition, show a notice with the exposure the trip added from time, running, searching and looting, events and anything else, and how many items you brought home and what they are worth. The summary is always written to the log.",
+      "zh": "探索结束回到家后显示一条通知，列出这次探索中时间、跑步、翻找和拾取、事件及其他来源增加的暴露值，以及带回家的物品数量和价值。总结始终会写入日志。",
+      "text": "De retour d'exploration, affiche une notification avec l'exposition ajoutée pendant la sortie par le temps, la course, la fouille et le ramassage, les événements et le reste, ainsi que le nombre d'objets rapportés et leur valeur. Le bilan est toujours écrit dans le journal."
+    },
+    "Exposure.config.Meter.ShowNumbers": {
+      "en": "Show the exposure bar's points as numbers, such as 62 / 100, in place of the percent.",
+      "zh": "在暴露值条上用数字显示当前点数，例如 62 / 100，代替百分比。",
+      "text": "Affiche les points de la barre d'exposition en chiffres, comme 62 / 100, à la place du pourcentage."
+    },
+    "Exposure.config.Meter.ShowTimeToFull": {
+      "en": "Under the exposure bar, show about how long until it is full at the current pace, in real time. Hidden while the bar is not rising.",
+      "zh": "在暴露值条下方显示按当前速度大约多久后涨满（现实时间）。暴露值不上涨时不显示。",
+      "text": "Affiche sous la barre d'exposition le temps réel qu'il reste environ avant qu'elle soit pleine au rythme actuel. Masqué quand la barre ne monte pas."
+    },
+    "Exposure.config.Meter.ShowCosts": {
+      "en": "On an expedition, show how much exposure each search, open, pry or pick up adds, such as +25, on its button in the furniture menu.",
+      "zh": "探索时，在家具菜单的按钮上显示翻找、开启、撬开或拾取会增加多少暴露值，例如 +25。",
+      "text": "En exploration, affiche sur les boutons du menu des meubles combien d'exposition ajoute chaque fouille, ouverture, effraction ou ramassage, par exemple +25."
+    }
+  }
+}
